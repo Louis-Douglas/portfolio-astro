@@ -20,6 +20,13 @@ jobs:
         with:
           node-version: "20"
           cache: "npm"
+      - run: |
+          pwd
+          ls -la
+          echo '--- package.json typescript lines ---'
+          grep -n '"typescript"' package.json || true
+          echo '--- package-lock.json typescript lines ---'
+          grep -n '"typescript"' package-lock.json | head || true
       - run: npm ci # or `npm install` if no lockfile
       - run: npm run build # produces ./dist
       - uses: actions/upload-pages-artifact@v3
