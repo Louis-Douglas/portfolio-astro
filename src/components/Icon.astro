@@ -1,0 +1,121 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { iconPaths } from "./IconPaths";
+
+interface Props {
+  icon: keyof typeof iconPaths;
+  color?: string;
+  gradient?: boolean;
+  size?: string; // e.g. "1.25rem", "24px"
+}
+
+const { color = "currentcolor", gradient, icon, size } = Astro.props;
+const source = iconPaths[icon]; // can be inline SVG markup OR a URL like "/assets/icons/java.svg"
+
+// Common attrs (keep your size var behavior)
+const svgAttrs: HTMLAttributes<"svg"> = {};
+if (size) svgAttrs.style = { "--size": size };
+
+// Unique gradient id per icon instance
+const gradientId =
+  "icon-gradient-" + Math.round(Math.random() * 10e12).toString(36);
+
+// Predicates
+const isMarkup = typeof source === "string" && source.trim().startsWith("<"); // "<path .../>" etc.
+const isPath = typeof source === "string" && !isMarkup;
+
+// Helper: compute width/height for <img> to match <svg> sizing
+const pixelSize = size ?? "1em";
+---
+
+{
+  isMarkup ? (
+    // ---------- Inline SVG mode (full color/gradient support) ----------
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="40"
+      height="40"
+      viewBox="0 0 256 256"
+      aria-hidden="true"
+      stroke={gradient ? `url(#${gradientId})` : color}
+      fill={gradient ? `url(#${gradientId})` : color}
+      {...svgAttrs}
+    >
+      <g set:html={source} />
+      {gradient && (
+        <linearGradient
+          id={gradientId}
+          x1="23"
+          x2="235"
+          y1="43"
+          y2="202"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stop-color="var(--gradient-stop-1)" />
+          <stop offset=".5" stop-color="var(--gradient-stop-2)" />
+          <stop offset="1" stop-color="var(--gradient-stop-3)" />
+        </linearGradient>
+      )}
+    </svg>
+  ) : isPath ? (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 256 256"
+      aria-hidden="true"
+      {...svgAttrs}
+    >
+      <defs>
+        {/* Use the SVG's alpha as the mask (opaque areas -> visible) */}
+        <mask
+          id={gradientId + "-mask"}
+          maskUnits="userSpaceOnUse"
+          maskContentUnits="userSpaceOnUse"
+          mask-type="alpha"
+        >
+          <image
+            href={source}
+            x="0"
+            y="0"
+            width="256"
+            height="256"
+            preserveAspectRatio="xMidYMid meet"
+          />
+        </mask>
+
+        {gradient && (
+          <linearGradient
+            id={gradientId}
+            x1="23"
+            x2="235"
+            y1="43"
+            y2="202"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop stop-color="var(--gradient-stop-1)" />
+            <stop offset=".5" stop-color="var(--gradient-stop-2)" />
+            <stop offset="1" stop-color="var(--gradient-stop-3)" />
+          </linearGradient>
+        )}
+      </defs>
+
+      {/* Paint your theme color/gradient through the mask */}
+      <rect
+        x="0"
+        y="0"
+        width="256"
+        height="256"
+        fill={gradient ? `url(#${gradientId})` : color}
+        mask={`url(#${gradientId}-mask)`}
+      />
+    </svg>
+  ) : null
+}
+
+<style>
+  svg {
+    vertical-align: middle;
+    width: var(--size, 1em);
+    height: var(--size, 1em);
+    display: inline-block;
+  }
+</style>

@@ -1,11 +1,297 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import { getCollection } from "astro:content";
+// Component Imports
+import CallToAction from "../components/CallToAction.astro";
+// Page section components
+import ContactCTA from "../components/ContactCTA.astro";
+import Grid from "../components/Grid.astro";
+import Hero from "../components/Hero.astro";
+import Icon from "../components/Icon.astro";
+import Pill from "../components/Pill.astro";
+import PortfolioPreview from "../components/PortfolioPreview.astro";
+import Skills from "../components/Skills.astro";
+// Layout import — provides basic page elements: <head>, <nav>, <footer> etc.
+import BaseLayout from "../layouts/BaseLayout.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Content Fetching: List four most recent work projects
+const projects = (await getCollection("work"))
+  .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
+  .slice(0, 4);
+
+// Full Astro Component Syntax:
+// https://docs.astro.build/basics/astro-components/
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout>
+  <div class="stack gap-20 lg:gap-48">
+    <div class="wrapper stack gap-8 lg:gap-20">
+      <header class="hero">
+        <Hero
+          title="Hi, I'm Louis Douglas"
+          tagline="Recently graduated Software Developer based in Truro, England."
+          align="start"
+        >
+          <div class="roles">
+            <Pill><Icon icon="code" size="1.33em" /> Developer</Pill>
+            <Pill><Icon icon="terminal-window" size="1.33em" /> Backend</Pill>
+            <Pill><Icon icon="rocket-launch" size="1.33em" /> IoT</Pill>
+          </div>
+        </Hero>
+
+        <img
+          alt="Louis Douglas portrait"
+          width="480"
+          height="620"
+          src="/assets/portrait.jpeg"
+        />
+      </header>
+
+      <Skills />
+    </div>
+
+    <main class="wrapper stack gap-20 lg:gap-48">
+      <section class="section with-background with-cta">
+        <header class="section-header stack gap-2 lg:gap-4">
+          <h3>Project Highlights</h3>
+          <p>
+            A few projects I'm proud of — spanning C#/Unity visualisations, IoT
+            systems, and interactive experiences.
+          </p>
+        </header>
+
+        <div class="gallery">
+          <Grid variant="offset">
+            {
+              projects.map((project) => (
+                <li>
+                  <PortfolioPreview project={project} />
+                </li>
+              ))
+            }
+          </Grid>
+        </div>
+
+        <div class="cta">
+          <CallToAction href="/work/">
+            View All
+            <Icon icon="arrow-right" size="1.2em" />
+          </CallToAction>
+        </div>
+      </section>
+
+      <section class="section with-background bg-variant" id="tools">
+        <header class="section-header stack gap-2 lg:gap-4">
+          <h3>Tools & Technologies</h3>
+          <p>
+            A quick look at some of the technologies and frameworks I've used
+            across my projects — from backend services to mobile and 3D
+            visualisations.
+          </p>
+        </header>
+
+        <div class="gallery">
+          <Grid variant="small">
+            {
+              (
+                [
+                  { name: "Java", icon: "java" },
+                  { name: "C# / Unity", icon: "csharp" },
+                  { name: "Flutter / Dart", icon: "flutter" },
+                  { name: "Python", icon: "python" },
+                  { name: "Spring Boot", icon: "springboot" },
+                  { name: "MySQL", icon: "mysql" },
+                  { name: "Docker", icon: "docker" },
+                  { name: "Linux CLI", icon: "linux" },
+                  { name: "Git & GitHub", icon: "github" },
+                ] as const
+              ).map((tool) => (
+                <li class="skill-card">
+                  <Icon
+                    icon={tool.icon}
+                    size="2rem"
+                    color="var(--accent-regular)"
+                  />
+                  <p>{tool.name}</p>
+                </li>
+              ))
+            }
+          </Grid>
+        </div>
+      </section>
+    </main>
+
+    <ContactCTA />
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .roles {
+    display: none;
+  }
+
+  .hero img {
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  @media (min-width: 50em) {
+    .hero {
+      display: grid;
+      grid-template-columns: 6fr 4fr;
+      padding-inline: 2.5rem;
+      gap: 3.75rem;
+    }
+
+    .roles {
+      margin-top: 0.5rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .hero img {
+      aspect-ratio: 3 / 4;
+      border-radius: 4.5rem;
+      object-fit: cover;
+    }
+  }
+
+  /* ====================================================== */
+
+  .section {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .with-background {
+    position: relative;
+  }
+
+  .with-background::before {
+    --hero-bg: var(--bg-image-subtle-2);
+
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    left: 50%;
+    width: 100vw;
+    aspect-ratio: calc(2.25 / var(--bg-scale));
+    top: 0;
+    transform: translateY(-75%) translateX(-50%);
+    background:
+      url("/assets/backgrounds/noise.png") top center/220px repeat,
+      var(--hero-bg) center center / var(--bg-gradient-size) no-repeat,
+      var(--gray-999);
+    background-blend-mode: overlay, normal, normal, normal;
+    mix-blend-mode: var(--bg-blend-mode);
+    z-index: -1;
+  }
+
+  .with-background.bg-variant::before {
+    --hero-bg: var(--bg-image-subtle-1);
+  }
+
+  .section-header {
+    justify-self: center;
+    text-align: center;
+    max-width: 50ch;
+    font-size: var(--text-md);
+    color: var(--gray-300);
+  }
+
+  .section-header h3 {
+    font-size: var(--text-2xl);
+  }
+
+  @media (min-width: 50em) {
+    .section {
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-areas: "header header header header" "gallery gallery gallery gallery";
+      gap: 5rem;
+    }
+
+    .section.with-cta {
+      grid-template-areas: "header header header cta" "gallery gallery gallery gallery";
+    }
+
+    .section-header {
+      grid-area: header;
+      font-size: var(--text-lg);
+    }
+
+    .section-header h3 {
+      font-size: var(--text-4xl);
+    }
+
+    .with-cta .section-header {
+      justify-self: flex-start;
+      text-align: left;
+    }
+
+    .gallery {
+      grid-area: gallery;
+    }
+
+    .cta {
+      grid-area: cta;
+    }
+  }
+
+  /* ====================================================== */
+
+  .skill-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+
+    padding: 0.75rem 1rem;
+    min-height: 3.25rem;
+
+    border: 1px solid var(--gray-800);
+    /* border-radius: 0.75rem; */
+    border-radius: 2rem;
+    background: var(--gradient-subtle);
+    box-shadow: var(--shadow-xs);
+
+    font-size: var(--text-sm);
+    color: var(--gray-200);
+    transition: all 0.2s ease;
+    cursor: default;
+  }
+
+  @media (min-width: 50em) {
+    .skill-card {
+      font-size: var(--text-base);
+      padding: 1rem 1.25rem;
+      min-height: 3.75rem;
+    }
+  }
+
+  /* .skill-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-regular);
+    color: var(--accent-regular);
+    box-shadow: var(--shadow-sm);
+  } */
+
+  .skill-card[data-type="frontend"] {
+    border-color: var(--accent-regular);
+  }
+  .skill-card[data-type="backend"] {
+    border-color: var(--blue-400);
+  }
+  .skill-card[data-type="tools"] {
+    border-color: var(--teal-400);
+  }
+</style>

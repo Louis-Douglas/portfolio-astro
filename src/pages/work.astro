@@ -1,0 +1,43 @@
+---
+import { getCollection } from "astro:content";
+import ContactCTA from "../components/ContactCTA.astro";
+import Grid from "../components/Grid.astro";
+import Hero from "../components/Hero.astro";
+import PortfolioPreview from "../components/PortfolioPreview.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const projects = (await getCollection("work")).sort(
+  (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999)
+);
+
+// debugging project order
+// console.log(
+//   "[projects page order]",
+//   projects.map((p) => `${p.slug}:${p.data.order}`)
+// );
+---
+
+<BaseLayout
+  title="My Projects | Louis Douglas"
+  description="Learn about Louis Douglas's most recent projects"
+>
+  <div class="stack gap-20">
+    <main class="wrapper stack gap-8">
+      <Hero
+        title="My Projects"
+        tagline="See my most recent projects below to get an idea of my interests and experience."
+        align="start"
+      />
+      <Grid variant="offset">
+        {
+          projects.map((project) => (
+            <li>
+              <PortfolioPreview project={project} />
+            </li>
+          ))
+        }
+      </Grid>
+    </main>
+    <ContactCTA />
+  </div>
+</BaseLayout>

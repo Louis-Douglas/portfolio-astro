@@ -1,0 +1,26 @@
+---
+title: Live Satellite Visualisation
+order: 1
+publishDate: 2022-11-01 00:00:00
+img: /assets/projects/project-1/2.webp
+img_alt: Satellite visualisation UI overview with orbit paths around a model earth.
+description: |
+  A live 3D data visualisation of satellites orbiting Earth. TLE data from CelesTrak is parsed via SGPdotNET to compute real-time positions and predicted orbits in a Unity scene.
+tags:
+  - C#
+  - Unity
+  - Data Visualization
+  - SGPdotNET
+  - TLE
+---
+
+**How it works:**  
+NORAD GP element sets (TLE) are fetched from celestrak.org and converted into coordinates/altitudes with the **SGPdotNET** C# library. These drive satellite instances over a 3D Earth, with click-through details and orbit path prediction.
+
+**Usage:**  
+WASD for camera movement, click satellites for details, and use the time controls (speed up, pause, reverse) to explore trajectories.
+
+**Links:**
+
+- [Source on GitHub](https://github.com/Louis-Douglas/SatTrack)
+- **Live demo (desktop)**: `/live-projects/SatTrack/index.html`
