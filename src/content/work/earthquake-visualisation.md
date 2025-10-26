@@ -2,7 +2,12 @@
 title: Interactive Earthquake Visualisation
 order: 4
 publishDate: 2023-05-01 00:00:00
-img: /assets/projects/project-3/2.webp
+images:
+  - /assets/projects/project-3/1.webp
+  - /assets/projects/project-3/2.webp
+  - /assets/projects/project-3/3.webp
+  - /assets/projects/project-3/4.webp
+  - /assets/projects/project-3/5.webp
 img_alt: Inside the interactive globe showing earthquake points.
 description: |
   An exhibit-style experience that visualises global earthquakes in the last 24 hours. A physical globe (rotary encoder + capacitive touch) controls a Unity visualisation.

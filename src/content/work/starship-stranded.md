@@ -2,7 +2,12 @@
 title: Starship Stranded (Game)
 order: 3
 publishDate: 2023-05-01 00:00:00
-img: /assets/projects/project-2/1.webp
+images:
+  - /assets/projects/project-2/1.webp
+  - /assets/projects/project-2/2.webp
+  - /assets/projects/project-2/3.webp
+  - /assets/projects/project-2/4.webp
+  - /assets/projects/project-2/5.webp
 img_alt: Overhead view of the Starship Stranded environment map.
 description: |
   A Unity/C# space mystery game developed by a multi-disciplinary team using agile methods. I implemented core gameplay systems and interactions.

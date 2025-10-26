@@ -2,7 +2,12 @@
 title: Live Satellite Visualisation
 order: 1
 publishDate: 2022-11-01 00:00:00
-img: /assets/projects/project-1/2.webp
+images:
+  - /assets/projects/project-1/1.webp
+  - /assets/projects/project-1/2.webp
+  - /assets/projects/project-1/3.webp
+  - /assets/projects/project-1/4.webp
+  - /assets/projects/project-1/5.webp
 img_alt: Satellite visualisation UI overview with orbit paths around a model earth.
 description: |
   A live 3D data visualisation of satellites orbiting Earth. TLE data from CelesTrak is parsed via SGPdotNET to compute real-time positions and predicted orbits in a Unity scene.

@@ -1,0 +1,38 @@
+.ld-gallery .image-gallery-slide img {
+  border-radius: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+.ld-gallery .image-gallery-thumbnail {
+  border-radius: .2rem;
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.ld-gallery .image-gallery-thumbnail:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+.image-gallery-icon {
+  color: var(--gray-200);
+  transition: color 0.2s ease;
+}
+.image-gallery-thumbnail.active,
+.image-gallery-thumbnail:focus {
+  border-color: var(--accent-regular);
+}
+
+/* ========== Arrows ========== */
+/* Keep nav button overlay intact */
+.image-gallery-left-nav,
+.image-gallery-right-nav {
+  width: 5rem;                 /* keep a consistent click area */
+  height: 5rem;
+  background: transparent !important;
+  padding: 0; border: 0;
+}
+
+/* Make just the icon smaller */
+.image-gallery-left-nav .image-gallery-svg,
+.image-gallery-right-nav .image-gallery-svg {
+  width: 2rem;
+  height: 2rem;
+}
