@@ -30,4 +30,3 @@ We spent a few months on planning and then built in sprints (Jan–May 2023). Th
 **Links:**
 
 - [Itch.io page](https://synth-cat-studios.itch.io/starship-stranded)
-- (Optional) Live web build if you add one later.

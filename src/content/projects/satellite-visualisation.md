@@ -8,6 +8,7 @@ images:
   - /assets/projects/project-1/3.webp
   - /assets/projects/project-1/4.webp
   - /assets/projects/project-1/5.webp
+  - /assets/projects/project-1/6.gif
 img_alt: Satellite visualisation UI overview with orbit paths around a model earth.
 description: |
   A live 3D data visualisation of satellites orbiting Earth. TLE data from CelesTrak is parsed via SGPdotNET to compute real-time positions and predicted orbits in a Unity scene.
@@ -28,4 +29,4 @@ WASD for camera movement, click satellites for details, and use the time control
 **Links:**
 
 - [Source on GitHub](https://github.com/Louis-Douglas/SatTrack)
-- **Live demo (desktop)**: `/live-projects/SatTrack/index.html`
+- **Live demo (desktop)**: `Todo: Add this`
