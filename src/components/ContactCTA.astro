@@ -4,9 +4,9 @@ import Icon from "./Icon.astro";
 ---
 
 <aside>
-  <h2>Contact me here</h2>
-  <CallToAction href="mailto:me@example.com">
-    Send Me a Message
+  <h2>Get in touch here</h2>
+  <CallToAction href="mailto:contact@louisdouglas.com">
+    Send me an email
     <Icon icon="paper-plane-tilt" size="1.2em" />
   </CallToAction>
 </aside>
@@ -16,10 +16,11 @@ import Icon from "./Icon.astro";
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3rem;
+    gap: 2rem;
+    text-align: center;
     border-top: 1px solid var(--gray-800);
     border-bottom: 1px solid var(--gray-800);
-    padding: 5rem 1.5rem;
+    padding: 4rem 1.5rem;
     background-color: var(--gray-999_40);
     box-shadow: var(--shadow-sm);
   }
@@ -32,10 +33,12 @@ import Icon from "./Icon.astro";
 
   @media (min-width: 50em) {
     aside {
-      padding: 7.5rem;
       flex-direction: row;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      padding: 5rem 3rem;
+      text-align: left;
     }
 
     h2 {
