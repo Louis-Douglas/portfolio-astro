@@ -95,9 +95,47 @@ const images = (entry.data.images ?? []).map((src: string) => ({
     justify-content: space-between;
     align-items: center;
   }
-  .tags {
-    display: flex;
-    gap: 0.5rem;
+
+  /* Mobile: horizontal, scrollable chip rail */
+  @media (max-width: 49.999em) {
+    .details {
+      align-items: stretch;
+      overflow: visible;
+    }
+
+    .tags {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      gap: 0.5rem;
+
+      overflow-x: auto;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch; /* smooth iOS/Android */
+      touch-action: pan-x;
+      padding-bottom: 0.25rem;
+
+      margin-inline: -1rem;
+      padding-inline: 1rem;
+
+      scrollbar-width: none; /* Firefox hide scrollbar */
+    }
+    .tags::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Ensure each Pill doesn't stretch and stays its own width */
+    .tags > * {
+      min-width: max-content;
+    }
+  }
+
+  /* Desktop: keep normal inline row */
+  @media (min-width: 50em) {
+    .tags {
+      display: flex;
+      gap: 0.5rem;
+    }
   }
 
   .description {
