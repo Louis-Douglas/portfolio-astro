@@ -137,9 +137,11 @@ const projects = (await getCollection("projects"))
   }
 
   .hero img {
-    aspect-ratio: 5 / 4;
+    width: min(75%, 22rem);
+    height: auto;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
-    object-position: top;
+    object-position: center;
     border-radius: 1.5rem;
     box-shadow: var(--shadow-md);
   }
@@ -161,7 +163,6 @@ const projects = (await getCollection("projects"))
     .hero img {
       aspect-ratio: 3 / 4;
       border-radius: 4.5rem;
-      object-fit: cover;
     }
   }
 
