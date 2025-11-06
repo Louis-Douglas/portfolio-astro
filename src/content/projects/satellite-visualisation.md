@@ -15,18 +15,19 @@ description: |
 tags:
   - C#
   - Unity
-  - Data Visualization
+  - Data Visualisation
   - SGPdotNET
   - TLE
 ---
 
+#### [Live Demo (Desktop only)](https://sattrack.louisdouglas.com/)
+
 **How it works:**  
-NORAD GP element sets (TLE) are fetched from celestrak.org and converted into coordinates/altitudes with the **SGPdotNET** C# library. These drive satellite instances over a 3D Earth, with click-through details and orbit path prediction.
+NORAD GP element sets (TLE) are fetched from celestrak.org and converted into coordinates/altitudes with the **SGPdotNET** C# library. Using Unity, these are visualised as satellite instances over a 3D Earth, with click-through details and orbit path prediction.
 
 **Usage:**  
-WASD for camera movement, click satellites for details, and use the time controls (speed up, pause, reverse) to explore trajectories.
+WASD or arrow keys for camera movement, click satellites for details, and use the time controls (speed up, pause, reverse) to explore trajectories.
 
-**Links:**
+**Repo:**
 
 - [Source on GitHub](https://github.com/Louis-Douglas/SatTrack)
-- **Live demo (desktop)**: `Todo: Add this`

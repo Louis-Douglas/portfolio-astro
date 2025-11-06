@@ -18,6 +18,12 @@ tags:
   - Agile
 ---
 
+**Description:**
+
+Starship Stranded is a single player comedy mystery game created in Unity and C#.
+You explore an abandoned spaceship, investigate and interact with items, read logs, meet the robots left behind, to solve what happened to the missing crew.
+This was a group project at university which included artists, writers, designers and programmers all utilising the agile project management methodology.
+
 **My contributions:**
 
 - Autonomous “roomba” agents (pathing & logic)

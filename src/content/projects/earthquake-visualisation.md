@@ -15,12 +15,13 @@ tags:
   - Unity
   - Arduino
   - Hardware
-  - Data Viz
+  - Data Visualisation
 ---
 
-Users align earthquake points with a reticle to view location, time, and magnitude. Hardware includes a 128-position rotary encoder and a 30-pin capacitive touch board. A 4-wire slip ring connects Arduino (inside the globe) to a computer running Unity (outside).
+**Description:**  
+This interactive installation visualises global earthquake activity from the past 24 hours on a physical globe linked to a digital display. By combining hardware and software, users can rotate and interact with the globe to explore real-time seismic data.
 
-Data is imported from the USGS feed; Arduino sketches read inputs and the Unity app renders a smooth, interactive globe.
+The system integrates a 128-position rotary encoder and a 30-pin capacitive touch sensor, allowing users to align earthquake points with an on-screen reticle to view details such as location, time, and magnitude. Inside the globe, an Arduino communicates over USB via a 4-wire slip ring with a Unity-based visualisation running externally, while live data from the US Geological Survey is used for displaying these earthquake points.
 
 **Links:**
 

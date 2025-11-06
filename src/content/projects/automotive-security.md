@@ -12,7 +12,7 @@ images:
   - /assets/projects/project-4/7.webp
 img_alt: IoT system components for the automotive security project.
 description: |
-  A vehicle security platform using a GNSS/NB-IoT module, Arduino, a Spring Boot server, and a Flutter mobile app. MQTT links devices to the server; a REST API serves the app.
+  A vehicle security project using a GNSS/NB-IoT module, Arduino, a Spring Boot server, and a Flutter mobile app. MQTT for communication with the server, and a REST API serves the app.
 tags:
   - IoT
   - Java
@@ -23,13 +23,17 @@ tags:
   - MySQL
 ---
 
+**Description:**  
+A full-stack vehicle tracking solution utilising the UK’s brand new NB-IoT network for enhanced signal reliability and energy efficiency. Designed and built the full system, from embedded tracking hardware and server/database infrastructure to the front-end mobile application.
+
 **Architecture:**
 
 - **Device → Server:** MQTT for efficient messaging from Arduino + GNSS/NB-IoT module
-- **Server:** Java/Spring Boot with a REST API, MySQL database, **Docker**-containerised
-- **App:** Flutter/Dart client to view live vehicle position on an interactive map
+- **Server:** Java/Spring Boot with a REST API, MySQL database, All containerised using Docker
+- **App:** Flutter/Dart client using google maps SDK to view live vehicle position on an interactive map
 
-**Future work:** integrate CAN-BUS (e.g. via Raspberry Pi) to read alarm status and other telemetry.
+**Future work:**  
+Integrate CAN-BUS (e.g. via Raspberry Pi) to read alarm status and other telemetry.
 
 **Links:**
 
