@@ -2,6 +2,7 @@
 import ContactCTA from "../components/ContactCTA.astro";
 import Hero from "../components/Hero.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import AboutGallery from "../components/AboutGallery.tsx";
 ---
 
 <BaseLayout
@@ -10,30 +11,40 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 >
   <div class="stack gap-20">
     <main class="wrapper about">
-      <Hero
-        title="About"
-        tagline="Thanks for stopping by. Read below to learn more about myself and my background."
-      >
-        <img
-          width="1553"
-          height="873"
-          src="/assets/about.png"
-          alt="Louis Douglas Travelling"
-        />
-      </Hero>
+      <div class="top-container">
+        <div class="left">
+          <Hero
+            title="About"
+            tagline="Heres a bit about my background and education."
+          />
+        </div>
+        <div class="right">
+          <AboutGallery
+            client:load
+            items={[
+              {
+                original: "/assets/about/1.webp",
+                originalAlt: "Me climbing a mountain",
+              },
+              {
+                original: "/assets/about/rock.jpeg",
+                originalAlt: "Me on a rock",
+              },
+            ]}
+          />
+        </div>
+      </div>
 
       <section>
         <h2 class="section-title">Background</h2>
         <div class="content">
           <p>
-            Lorem ipsum dolor sit amet, <a href="https://astro.build/">Astro</a>
-            makes people happy. Sed do eiusmod tempor incididunt ut labore et dolore
-            magna aliqua. Proin nibh nisl condimentum id venenatis a condimentum
-            vitae. Dapibus ultrices in iaculis nunc. Arcu odio ut sem nulla pharetra
-            diam sit amet. Diam quis enim lobortis scelerisque fermentum dui faucibus
-            in ornare.
+            For the past six years, I have been passionate about using software
+            to solve problems. My initial introduction to software development
+            was inspired by the need to solve a problem. Since then my love for
+            the craft has grown, driving me to continuously learn and improve.
           </p>
-          <p>
+          <!-- <p>
             Arcu dui vivamus arcu felis bibendum ut tristique et egestas. Eget
             gravida cum sociis natoque penatibus. Cras fermentum odio eu feugiat
             pretium nibh. Proin nibh nisl condimentum id venenatis. Porta nibh
@@ -46,81 +57,179 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             posuere ac ut consequat semper viverra. Viverra accumsan in nisl
             nisi scelerisque eu ultrices. In massa tempor nec feugiat nisl
             pretium fusce.
-          </p>
+          </p> -->
         </div>
       </section>
       <section>
         <h2 class="section-title">Education</h2>
-        <div class="content">
-          <p>Corporis voluptates tenetur laudantium.</p>
-        </div>
-      </section>
-      <section>
-        <h2 class="section-title">Skills</h2>
-        <div class="content">
-          <p>officia unde omnis</p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <h3>Falmouth University</h3>
+              <span class="timeline-date">2022 – 2025</span>
+              <p>
+                <strong>BSc (Hons) Computer Science — First Class</strong><br />
+                A three-year degree focused on software engineering, creative technology,
+                and cross-disciplinary collaboration.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <h3>Truro College</h3>
+              <span class="timeline-date">2021 – 2022</span>
+              <p>
+                <strong
+                  >Access to Higher Education Diploma in Computing — Distinction
+                  (45 Credits)</strong
+                ><br />
+                A one-year intensive course providing foundational computing knowledge
+                and university preparation.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
     <ContactCTA />
+
+    <style>
+      .about {
+        display: flex;
+        flex-direction: column;
+        gap: 3.5rem;
+      }
+
+      img {
+        margin-top: 1.5rem;
+        border-radius: 1.5rem;
+        box-shadow: var(--shadow-md);
+      }
+
+      section {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        color: var(--gray-200);
+      }
+
+      .section-title {
+        grid-column-start: 1;
+        font-size: var(--text-xl);
+        color: var(--gray-0);
+      }
+
+      .content {
+        grid-column: 2 / 4;
+      }
+
+      .content :global(a) {
+        text-decoration: 1px solid underline transparent;
+        text-underline-offset: 0.25em;
+        transition: text-decoration-color var(--theme-transition);
+      }
+
+      .content :global(a:hover),
+      .content :global(a:focus) {
+        text-decoration-color: currentColor;
+      }
+
+      @media (min-width: 50em) {
+        .about {
+          display: grid;
+          grid-template-columns: 1fr 60% 1fr;
+        }
+
+        .about > :global(:first-child) {
+          grid-column-start: 2;
+        }
+
+        section {
+          display: contents;
+          font-size: var(--text-lg);
+        }
+      }
+
+      .timeline {
+        position: relative;
+        margin-top: 2rem;
+        padding-left: 1.5rem;
+        border-left: 2px solid var(--accent-regular);
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: 2rem;
+      }
+
+      .timeline-marker {
+        position: absolute;
+        left: -10px;
+        top: 5px;
+        width: 12px;
+        height: 12px;
+        background: var(--accent-regular);
+        border-radius: 50%;
+      }
+
+      .timeline-content h3 {
+        margin: 1rem;
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+
+      .timeline-date {
+        display: block;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .timeline-content p {
+        margin-top: 0.25rem;
+        line-height: 1.5;
+      }
+
+      /* ------ */
+
+      .top-container {
+        display: flex;
+        gap: 5rem; /* space between them */
+        align-items: center;
+        position: relative;
+      }
+
+      .top-container::after {
+        content: "";
+        position: absolute;
+        top: 10%;
+        bottom: 10%;
+        left: 50%;
+        transform: translateX(-50%); /* centers perfectly */
+        width: 1px;
+        background: rgba(255, 255, 255, 0.1); /* faint divider */
+      }
+
+      .left,
+      .right {
+        flex: 1; /* share available width equally */
+        padding: 1rem;
+        color: white;
+      }
+
+      /* Make them stack on small screens */
+      @media (max-width: 50em) {
+        .top-container {
+          flex-direction: column;
+        }
+        .top-container::after {
+          display: none; /* hide line when stacked */
+        }
+      }
+    </style>
   </div>
 </BaseLayout>
-
-<style>
-  .about {
-    display: flex;
-    flex-direction: column;
-    gap: 3.5rem;
-  }
-
-  img {
-    margin-top: 1.5rem;
-    border-radius: 1.5rem;
-    box-shadow: var(--shadow-md);
-  }
-
-  section {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    color: var(--gray-200);
-  }
-
-  .section-title {
-    grid-column-start: 1;
-    font-size: var(--text-xl);
-    color: var(--gray-0);
-  }
-
-  .content {
-    grid-column: 2 / 4;
-  }
-
-  .content :global(a) {
-    text-decoration: 1px solid underline transparent;
-    text-underline-offset: 0.25em;
-    transition: text-decoration-color var(--theme-transition);
-  }
-
-  .content :global(a:hover),
-  .content :global(a:focus) {
-    text-decoration-color: currentColor;
-  }
-
-  @media (min-width: 50em) {
-    .about {
-      display: grid;
-      grid-template-columns: 1fr 60% 1fr;
-    }
-
-    .about > :global(:first-child) {
-      grid-column-start: 2;
-    }
-
-    section {
-      display: contents;
-      font-size: var(--text-lg);
-    }
-  }
-</style>
