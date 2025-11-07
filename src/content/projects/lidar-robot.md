@@ -3,13 +3,28 @@ title: Collaborative Robotics Development
 order: 2
 publishDate: 2025-05-16 00:00:00
 images:
-  - /assets/projects/project-1/1.webp
-  - /assets/projects/project-1/2.webp
-  - /assets/projects/project-1/3.webp
-  - /assets/projects/project-1/4.webp
-  - /assets/projects/project-1/5.webp
-  - /assets/projects/project-1/6.gif
-  - /assets/projects/project-1/7.webp
+  - src: "/assets/projects/project-7/1.gif"
+    description: "Finished design of the robot"
+  - src: "/assets/projects/project-7/2.gif"
+    description: "Gazebo simulation of controlling the robot using the react mobile app"
+  - src: "/assets/projects/project-7/3.gif"
+    description: "Lifting a chair using the scissor lift mechanism"
+  - src: "/assets/projects/project-7/4.gif"
+    description: "Moving a chair while lifted"
+  - src: "/assets/projects/project-7/5.webp"
+    description: "Development of the robot with scissor lift extended"
+  - src: "/assets/projects/project-7/6.webp"
+    description: "Development of the scissor lift with an e-stop button"
+  - src: "/assets/projects/project-7/7.webp"
+    description: "Private router with internet connection being relayed from RPI 3B+, server on the right on RPI 5 to run backend systems"
+  - src: "/assets/projects/project-7/8.webp"
+    description: "CAD render of base structure of the robot"
+  - src: "/assets/projects/project-7/9.gif"
+    description: "Example of using SLAM (Simultaneous localisation and mapping) to determine the robots position in a space using the Lidar"
+  - src: "/assets/projects/project-7/10.webp"
+    description: "An example Lidar scan image to load into ROS to enable pre-mapped environments"
+  - src: "/assets/projects/project-7/11.gif"
+    description: "Showing the app sending furniture locations to the simulated robot, and it navigating autonomously to the pick-up/drop-off points"
 img_alt: Robot images
 description: |
   A Lidar enabled robot using the Robot Operating System (ROS) to perform automated rearrainging of furniture from an app enabled interface.

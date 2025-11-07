@@ -1,14 +1,22 @@
 ---
-title: Person Re-Identification
-order: 5
+title: Person Re-Identification Dissertation
+order: 3
 publishDate: 2025-04-01 00:00:00
 images:
-  - /assets/projects/project-6/1.webp
-  - /assets/projects/project-6/2.webp
-  - /assets/projects/project-6/3.webp
-  - /assets/projects/project-6/4.webp
-  - /assets/projects/project-6/5.webp
-  - /assets/projects/project-6/6.webp
+  - src: "/assets/projects/project-6/1.webp"
+    description: "Clothing item segmenation visualisation"
+  - src: "/assets/projects/project-6/2.webp"
+    description: "Detection of clothing items with confidence"
+  - src: "/assets/projects/project-6/3.webp"
+    description: "Comparison of clothing items of same person in two different images to get overall dissimilarity score"
+  - src: "/assets/projects/project-6/4.webp"
+    description: "Comparison of clothing items of different people, displaying the dissimilarity score going up"
+  - src: "/assets/projects/project-6/5.webp"
+    description: "Top 5 matches visualised from a query image against the entire gallery. Including an incorrect result."
+  - src: "/assets/projects/project-6/6.webp"
+    description: "Projects test coverage displayed"
+  - src: "/assets/projects/project-6/7.webp"
+    description: "Class diagram of project"
 img_alt: Person Re-Identification images
 description: |
   A hybrid person re-identification system combining YOLO-based segmentation with colour analysis to improve accuracy under complex visual conditions. Evaluated against ResNet-50 using a custom ethical dataset, the system demonstrated greater robustness and precision across varied image environments.

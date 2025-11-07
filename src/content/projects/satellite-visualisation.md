@@ -3,13 +3,20 @@ title: Live Satellite Visualisation
 order: 1
 publishDate: 2022-11-01 00:00:00
 images:
-  - /assets/projects/project-1/1.webp
-  - /assets/projects/project-1/2.webp
-  - /assets/projects/project-1/3.webp
-  - /assets/projects/project-1/4.webp
-  - /assets/projects/project-1/5.webp
-  - /assets/projects/project-1/6.gif
-  - /assets/projects/project-1/7.webp
+  - src: "/assets/projects/project-1/1.gif"
+    description: "Main satellite view interface with a satellite selected"
+  - src: "/assets/projects/project-1/2.webp"
+    description: "Wider view showing geostationary orbits"
+  - src: "/assets/projects/project-1/3.webp"
+    description: "Displaying rosetta orbit path"
+  - src: "/assets/projects/project-1/4.webp"
+    description: "Displaying recently launched satellites (mainly Starlink satellites)"
+  - src: "/assets/projects/project-1/5.webp"
+    description: "Showing a shorter orbit path"
+  - src: "/assets/projects/project-1/6.gif"
+    description: "Video of the user interface and live display"
+  - src: "/assets/projects/project-1/7.webp"
+    description: "The project being displayed at Falmouth University Expo 2025"
 img_alt: Satellite visualisation UI overview with orbit paths around a model earth.
 description: |
   A live 3D data visualisation of satellites orbiting Earth. TLE data from CelesTrak is parsed via SGPdotNET to compute real-time positions and predicted orbits in a Unity scene.

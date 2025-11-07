@@ -36,3 +36,29 @@
   width: 2rem;
   height: 2rem;
 }
+
+/* Ensure overlay respects rounding */
+.ld-gallery .image-gallery-slide {
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+/* Bottom caption overlay */
+.ld-gallery .image-gallery-description {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  /* background: linear-gradient(to top, rgba(0, 0, 0, 0.925), rgba(0,0,0,0)); */
+  background: linear-gradient(
+  to top,
+  rgba(0, 0, 0, 0.5) 0%,     /* solid dark bottom */
+  rgba(0, 0, 0, 0.2) 90%,     /* quick fade */
+  rgba(0, 0, 0, 0) 100%       /* fully transparent at top */
+);
+  color: var(--gray-0);
+  padding: .75rem 1rem 1rem;
+  font-size: .95rem;
+  line-height: 1.3;
+  pointer-events: none;
+  text-shadow: 0 1px 1px rgba(0,0,0,.35);
+}

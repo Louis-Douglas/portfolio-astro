@@ -3,13 +3,20 @@ title: Automotive Security IoT (Server & App)
 order: 4
 publishDate: 2024-03-01 00:00:00
 images:
-  - /assets/projects/project-4/1.webp
-  - /assets/projects/project-4/2.webp
-  - /assets/projects/project-4/3.webp
-  - /assets/projects/project-4/4.webp
-  - /assets/projects/project-4/5.webp
-  - /assets/projects/project-4/6.webp
-  - /assets/projects/project-4/7.webp
+  - src: "/assets/projects/project-4/1.webp"
+    description: "Architecture of Client/Server/IoT Device"
+  - src: "/assets/projects/project-4/2.webp"
+    description: "Hardware IoT components deployed in vehicle"
+  - src: "/assets/projects/project-4/3.webp"
+    description: "Poster displaying information and infographics of the project"
+  - src: "/assets/projects/project-4/4.webp"
+    description: "NB-IoT module"
+  - src: "/assets/projects/project-4/5.webp"
+    description: "Flutter application displaying vehicle location with google maps SDK"
+  - src: "/assets/projects/project-4/6.webp"
+    description: "CAN-BUS hat for Raspberry Pi for reading OBD-II data for future development"
+  - src: "/assets/projects/project-4/7.webp"
+    description: "Attempted communication with CAN-BUS"
 img_alt: IoT system components for the automotive security project.
 description: |
   A vehicle security project using a GNSS/NB-IoT module, Arduino, a Spring Boot server, and a Flutter mobile app. MQTT for communication with the server, and a REST API serves the app.

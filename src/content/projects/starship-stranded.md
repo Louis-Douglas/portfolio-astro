@@ -3,11 +3,18 @@ title: Starship Stranded (Game)
 order: 7
 publishDate: 2023-05-01 00:00:00
 images:
-  - /assets/projects/project-2/1.webp
-  - /assets/projects/project-2/2.webp
-  - /assets/projects/project-2/3.webp
-  - /assets/projects/project-2/4.webp
-  - /assets/projects/project-2/5.webp
+  - src: "/assets/projects/project-2/1.webp"
+    description: "Overview of the map"
+  - src: "/assets/projects/project-2/2.webp"
+    description: "Choice selection screen"
+  - src: "/assets/projects/project-2/3.webp"
+    description: "Terminal interaction screen"
+  - src: "/assets/projects/project-2/4.webp"
+    description: "Custom made keypad UI"
+  - src: "/assets/projects/project-2/5.webp"
+    description: "Close-up of the visuals"
+  - src: "/assets/projects/project-2/6.webp"
+    description: "Display at Falmouth Games Academy Expo 2023"
 img_alt: Overhead view of the Starship Stranded environment map.
 description: |
   A Unity/C# space mystery game developed by a multi-disciplinary team using agile methods. I implemented core gameplay systems and interactions.

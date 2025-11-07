@@ -26,10 +26,16 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 
 // Build gallery items from an array of strings
-const images = (entry.data.images ?? []).map((src: string) => ({
+// const images = (entry.data.images ?? []).map((src: string) => ({
+//   original: src,
+//   thumbnail: src,
+//   // originalAlt: entry.data.img_alt ?? "",
+// }));
+const images = (entry.data.images ?? []).map(({ src, description, alt }) => ({
   original: src,
   thumbnail: src,
-  // originalAlt: entry.data.img_alt ?? "",
+  originalAlt: alt ?? description ?? "",
+  description, // used for the overlay caption
 }));
 ---
 

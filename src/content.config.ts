@@ -12,7 +12,15 @@ export const collections = {
 			description: z.string(),
 			publishDate: z.coerce.date(),
 			tags: z.array(z.string()),
-			images: z.array(z.string()),
+			// images: z.array(z.string()),
+			images: z
+			.array(
+				z.object({
+				src: z.string(),              // file path (public/ or /assets)
+				description: z.string(),      // caption to overlay
+				alt: z.string().optional(),   // optional alt (fallback to description)
+				})
+			),
 			// mainImg: z.string(),
 			// img_alt: z.string().optional(),
 		}),
