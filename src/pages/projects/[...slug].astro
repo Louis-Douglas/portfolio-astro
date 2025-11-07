@@ -34,7 +34,6 @@ const { Content } = await render(entry);
 const images = (entry.data.images ?? []).map(({ src, description, alt }) => ({
   original: src,
   thumbnail: src,
-  originalAlt: alt ?? description ?? "",
   description, // used for the overlay caption
 }));
 ---

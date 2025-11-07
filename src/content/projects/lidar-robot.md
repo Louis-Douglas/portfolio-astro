@@ -25,7 +25,6 @@ images:
     description: "An example Lidar scan image to load into ROS to enable pre-mapped environments"
   - src: "/assets/projects/project-7/11.gif"
     description: "Showing the app sending furniture locations to the simulated robot, and it navigating autonomously to the pick-up/drop-off points"
-img_alt: Robot images
 description: |
   A Lidar enabled robot using the Robot Operating System (ROS) to perform automated rearrainging of furniture from an app enabled interface.
 tags:

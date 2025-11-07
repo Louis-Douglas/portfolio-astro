@@ -16,8 +16,7 @@ images:
   - src: "/assets/projects/project-1/6.gif"
     description: "Video of the user interface and live display"
   - src: "/assets/projects/project-1/7.webp"
-    description: "The project being displayed at Falmouth University Expo 2025"
-img_alt: Satellite visualisation UI overview with orbit paths around a model earth.
+    description: "The project displayed at Falmouth University Expo 2025"
 description: |
   A live 3D data visualisation of satellites orbiting Earth. TLE data from CelesTrak is parsed via SGPdotNET to compute real-time positions and predicted orbits in a Unity scene.
 tags:

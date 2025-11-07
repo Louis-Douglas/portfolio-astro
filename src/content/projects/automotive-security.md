@@ -17,7 +17,6 @@ images:
     description: "CAN-BUS hat for Raspberry Pi for reading OBD-II data for future development"
   - src: "/assets/projects/project-4/7.webp"
     description: "Attempted communication with CAN-BUS"
-img_alt: IoT system components for the automotive security project.
 description: |
   A vehicle security project using a GNSS/NB-IoT module, Arduino, a Spring Boot server, and a Flutter mobile app. MQTT for communication with the server, and a REST API serves the app.
 tags:

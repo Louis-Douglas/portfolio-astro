@@ -17,7 +17,6 @@ images:
     description: "Projects test coverage displayed"
   - src: "/assets/projects/project-6/7.webp"
     description: "Class diagram of project"
-img_alt: Person Re-Identification images
 description: |
   A hybrid person re-identification system combining YOLO-based segmentation with colour analysis to improve accuracy under complex visual conditions. Evaluated against ResNet-50 using a custom ethical dataset, the system demonstrated greater robustness and precision across varied image environments.
 tags:

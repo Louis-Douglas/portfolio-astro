@@ -11,7 +11,6 @@ images:
     description: "Using the controller with the software visualisation"
   - src: "/assets/projects/project-3/4.webp"
     description: "Unity visualisation view"
-img_alt: Inside the interactive globe showing earthquake points.
 description: |
   An exhibit-style experience that visualises global earthquakes in the last 24 hours. A physical globe (rotary encoder + capacitive touch) controls a Unity visualisation.
 tags:

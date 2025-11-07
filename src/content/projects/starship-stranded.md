@@ -15,7 +15,6 @@ images:
     description: "Close-up of the visuals"
   - src: "/assets/projects/project-2/6.webp"
     description: "Display at Falmouth Games Academy Expo 2023"
-img_alt: Overhead view of the Starship Stranded environment map.
 description: |
   A Unity/C# space mystery game developed by a multi-disciplinary team using agile methods. I implemented core gameplay systems and interactions.
 tags:
