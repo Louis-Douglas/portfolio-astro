@@ -43,6 +43,15 @@ const images = (entry.data.images ?? []).map((src: string) => ({
           >
           <Hero title={entry.data.title} align="start">
             <div class="details">
+              <p class="date">
+                {
+                  new Date(entry.data.publishDate).toLocaleDateString("en-GB", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })
+                }
+              </p>
               <div class="tags">
                 {entry.data.tags.map((t) => <Pill>{t}</Pill>)}
               </div>
