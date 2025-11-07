@@ -1,6 +1,6 @@
 ---
 title: Person Re-Identification
-order: 6
+order: 5
 publishDate: 2025-04-01 00:00:00
 images:
   - /assets/projects/project-6/1.webp

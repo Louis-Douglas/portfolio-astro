@@ -1,6 +1,6 @@
 ---
 title: Interactive Earthquake Visualisation
-order: 4
+order: 3
 publishDate: 2023-05-01 00:00:00
 images:
   - /assets/projects/project-3/1.webp

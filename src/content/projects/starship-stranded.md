@@ -1,6 +1,6 @@
 ---
 title: Starship Stranded (Game)
-order: 3
+order: 7
 publishDate: 2023-05-01 00:00:00
 images:
   - /assets/projects/project-2/1.webp
