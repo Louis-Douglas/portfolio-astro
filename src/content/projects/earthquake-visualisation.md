@@ -8,6 +8,7 @@ images:
   - src: "/assets/projects/project-3/2.webp"
     description: "Poster displaying information about the project"
   - src: "/assets/projects/project-3/3.gif"
+    thumbnail: "/assets/projects/project-3/3.webp"
     description: "Using the controller with the software visualisation"
   - src: "/assets/projects/project-3/4.webp"
     description: "Unity visualisation view"

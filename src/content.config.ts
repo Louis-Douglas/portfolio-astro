@@ -16,7 +16,8 @@ export const collections = {
 			images: z
 			.array(
 				z.object({
-				src: z.string(),              // file path (public/ or /assets)
+				src: z.string(), 
+				thumbnail: z.string().optional(),             // file path (public/ or /assets)
 				description: z.string(),      // caption to overlay
 				alt: z.string().optional(),   // optional alt (fallback to description)
 				})

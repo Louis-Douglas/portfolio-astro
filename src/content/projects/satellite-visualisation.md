@@ -4,6 +4,7 @@ order: 1
 publishDate: 2022-11-01 00:00:00
 images:
   - src: "/assets/projects/project-1/1.gif"
+    thumbnail: "/assets/projects/project-1/1.webp"
     description: "Main satellite view interface with a satellite selected"
   - src: "/assets/projects/project-1/2.webp"
     description: "Wider view showing geostationary orbits"
@@ -14,9 +15,10 @@ images:
   - src: "/assets/projects/project-1/5.webp"
     description: "Showing a shorter orbit path"
   - src: "/assets/projects/project-1/6.gif"
+    thumbnail: "/assets/projects/project-1/6.webp"
     description: "Video of the user interface and live display"
   - src: "/assets/projects/project-1/7.webp"
-    description: "The project displayed at Falmouth University Expo 2025"
+    description: "Displayed at Falmouth University Expo 2025"
 description: |
   A live 3D data visualisation of satellites orbiting Earth. TLE data from CelesTrak is parsed via SGPdotNET to compute real-time positions and predicted orbits in a Unity scene.
 tags:

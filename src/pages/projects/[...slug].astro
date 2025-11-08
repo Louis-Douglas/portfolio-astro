@@ -31,11 +31,13 @@ const { Content } = await render(entry);
 //   thumbnail: src,
 //   // originalAlt: entry.data.img_alt ?? "",
 // }));
-const images = (entry.data.images ?? []).map(({ src, description, alt }) => ({
-  original: src,
-  thumbnail: src,
-  description, // used for the overlay caption
-}));
+const images = (entry.data.images ?? []).map(
+  ({ src, thumbnail, description, alt }) => ({
+    original: src,
+    thumbnail: thumbnail ?? src,
+    description, // used for the overlay caption
+  })
+);
 ---
 
 <BaseLayout title={entry.data.title} description={entry.data.description}>

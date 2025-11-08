@@ -12,7 +12,7 @@ images:
   - src: "/assets/projects/project-6/4.webp"
     description: "Comparison of clothing items of different people, displaying the dissimilarity score going up"
   - src: "/assets/projects/project-6/5.webp"
-    description: "Top 5 matches visualised from a query image against the entire gallery. Including an incorrect result."
+    description: "Top 5 matches visualised from a query image against the entire gallery. Including an incorrect result"
   - src: "/assets/projects/project-6/6.webp"
     description: "Projects test coverage displayed"
   - src: "/assets/projects/project-6/7.webp"

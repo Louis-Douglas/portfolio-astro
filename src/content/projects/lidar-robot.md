@@ -4,12 +4,16 @@ order: 2
 publishDate: 2025-05-16 00:00:00
 images:
   - src: "/assets/projects/project-7/1.gif"
+    thumbnail: "/assets/projects/project-7/1.webp"
     description: "Finished design of the robot"
   - src: "/assets/projects/project-7/2.gif"
+    thumbnail: "/assets/projects/project-7/2.webp"
     description: "Gazebo simulation of controlling the robot using the react mobile app"
   - src: "/assets/projects/project-7/3.gif"
+    thumbnail: "/assets/projects/project-7/3.webp"
     description: "Lifting a chair using the scissor lift mechanism"
   - src: "/assets/projects/project-7/4.gif"
+    thumbnail: "/assets/projects/project-7/4.webp"
     description: "Moving a chair while lifted"
   - src: "/assets/projects/project-7/5.webp"
     description: "Development of the robot with scissor lift extended"
@@ -19,12 +23,13 @@ images:
     description: "Private router with internet connection being relayed from RPI 3B+, server on the right on RPI 5 to run backend systems"
   - src: "/assets/projects/project-7/8.webp"
     description: "CAD render of base structure of the robot"
-  - src: "/assets/projects/project-7/9.gif"
-    description: "Example of using SLAM (Simultaneous localisation and mapping) to determine the robots position in a space using the Lidar"
-  - src: "/assets/projects/project-7/10.webp"
+  # - src: "/assets/projects/project-7/9.gif"
+  #   description: "Example of using SLAM (Simultaneous localisation and mapping) to determine the robots position in a space using the Lidar"
+  - src: "/assets/projects/project-7/9.webp"
     description: "An example Lidar scan image to load into ROS to enable pre-mapped environments"
-  - src: "/assets/projects/project-7/11.gif"
-    description: "Showing the app sending furniture locations to the simulated robot, and it navigating autonomously to the pick-up/drop-off points"
+  # - src: "/assets/projects/project-7/11.gif"
+  #   thumbnail: "/assets/projects/project-7/11.webp"
+  #   description: "Showing the app sending furniture locations to the simulated robot, and it navigating autonomously to the pick-up/drop-off points"
 description: |
   A Lidar enabled robot using the Robot Operating System (ROS) to perform automated rearrainging of furniture from an app enabled interface.
 tags:
