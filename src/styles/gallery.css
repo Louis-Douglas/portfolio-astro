@@ -2,11 +2,7 @@
   border-radius: 1rem;
   box-shadow: var(--shadow-sm);
 }
-.ld-gallery .image-gallery-thumbnail {
-  border-radius: .2rem;
-  overflow: hidden;
-  transition: transform .18s ease, box-shadow .18s ease;
-}
+
 .ld-gallery .image-gallery-thumbnail:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
@@ -41,6 +37,8 @@
 .ld-gallery .image-gallery-slide {
   overflow: hidden;
   border-radius: 1rem;
+  max-height: 50vh;
+  min-height: 50vh;
 }
 
 /* Bottom caption overlay */
@@ -61,4 +59,69 @@
   line-height: 1.3;
   pointer-events: none;
   text-shadow: 0 1px 1px rgba(0,0,0,.35);
+}
+
+.ld-gallery .image-gallery-slide .image-gallery-image {
+  width: 100% !important;   /* override inline width/max-width */
+  height: 100% !important;  /* critical: fill the 50vh box */
+  object-fit: contain;      /* show the whole image */
+  object-position: center;
+  background-color: var(--gray-950); /* optional letterbox backdrop */
+}
+
+.ld-gallery .image-gallery,
+.ld-gallery .image-gallery-content,
+.ld-gallery .image-gallery-slide-wrapper,
+.ld-gallery .image-gallery-slides,
+.ld-gallery .image-gallery-slide {
+  height: 50vh; /* your chosen height */
+}
+
+.gallery-wrap {
+  margin-bottom: 5rem;
+}
+
+/* --- Standardize thumbnail size (fixed) --- */
+.ld-gallery .image-gallery-thumbnail {
+  width: 110px;                 /* tweak to taste */
+  height: 70px;                 /* fixed, consistent height */
+  box-sizing: border-box;       /* include border in the fixed size */
+  padding: 0;
+  border: 2px solid transparent;/* keep border width constant */
+  border-radius: .2rem;
+  overflow: hidden;
+  display: inline-block;        /* keep default flow */
+  vertical-align: top;          /* avoid baseline alignment gaps */
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+/* Phosphor/React-Image-Gallery has an inner wrapper: size it too */
+.ld-gallery .image-gallery-thumbnail .image-gallery-thumbnail-inner {
+  width: 100%;
+  height: 100%;
+}
+
+/* Then the actual <img> */
+.ld-gallery .image-gallery-thumbnail .image-gallery-thumbnail-image {
+  display: block;               /* removes baseline whitespace */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;            /* or 'contain' if you prefer letterboxing */
+  object-position: center;
+}
+
+/* Hover & active states won't change height because border is boxed in */
+.ld-gallery .image-gallery-thumbnail:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.ld-gallery .image-gallery-thumbnail.active,
+.ld-gallery .image-gallery-thumbnail:focus {
+  border-color: var(--accent-regular); /* same 2px width as default */
+}
+
+.ld-gallery .image-gallery-thumbnails-wrapper {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
 }
