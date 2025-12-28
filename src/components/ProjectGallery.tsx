@@ -18,6 +18,7 @@ export default function ProjectGallery({ items }: { items: Item[] }) {
       showFullscreenButton={true}
       showNav={true}
       showThumbnails={true}
+      lazyLoad={true}
       thumbnailPosition="bottom"
       additionalClass="ld-gallery"
     />
