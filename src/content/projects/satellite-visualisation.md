@@ -36,6 +36,7 @@ NORAD GP element sets (TLE) are fetched from celestrak.org and converted into co
 
 **Usage:**  
 WASD or arrow keys for camera movement, click satellites for details, and use the time controls (speed up, pause, reverse) to explore trajectories.
+Update speed of satellites are reduced on web version due to lack of multi-threading.
 
 **Repo:**
 

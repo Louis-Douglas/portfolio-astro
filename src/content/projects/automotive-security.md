@@ -30,7 +30,7 @@ tags:
 ---
 
 **Description:**  
-A full-stack vehicle tracking solution utilising the UK’s brand new NB-IoT network for enhanced signal reliability and energy efficiency. Designed and built the full system, from embedded tracking hardware and server/database infrastructure to the front-end mobile application.
+A full-stack vehicle tracking solution utilising the UK’s brand new NB-IoT network for enhanced signal reliability and energy efficiency. Designed the system end to end, including choosing the embedded tracking hardware, along with the server and database infrastructure, as well as the creation of the front-end mobile application.
 
 **Architecture:**
 

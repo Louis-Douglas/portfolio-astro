@@ -48,9 +48,12 @@ The workflow of each robot was to navigate to a chair position, scan a QR code s
 
 **App:**  
 Built with the React Native framework Expo.
+This app enabled the user to scan rooms using manual controls and see a live update of the lidar scan.
+You could create custom furniture objects to be used within creating a room layout design, the furniture was overlaid on top of the lidar scan to enable accurate positioning.
 
 **Server:**  
-Python Code running on a Raspberry Pi 4 Model B.
+The server was mainly python programs running on a Raspberry Pi 4 Model B.
+The main part of the server code was the hub communication file, this enabled both the robots and app to connect to a singular place, allowing for the easy distribution of tasks and accurate reporting of robot statuses.
 
 **Robot:**
 
