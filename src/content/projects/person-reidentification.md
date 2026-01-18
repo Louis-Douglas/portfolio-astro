@@ -33,4 +33,4 @@ My dissertation introduced a novel hybrid approach to person re-identification (
 
 **Links:**
 
-- [Adding to Github soon](https://github.com/Louis-Douglas/)
+- [GitHub Repository](https://github.com/Louis-Douglas/dissertation-re-id)

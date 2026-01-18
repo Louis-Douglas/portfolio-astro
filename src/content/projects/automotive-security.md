@@ -43,4 +43,4 @@ Integrate CAN-BUS (e.g. via Raspberry Pi) to read alarm status and other telemet
 
 **Links:**
 
-- [Source on GitHub](https://github.com/Louis-Douglas/AutoSecure)
+- [GitHub Repository](https://github.com/Louis-Douglas/AutoSecure)

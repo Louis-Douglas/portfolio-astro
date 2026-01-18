@@ -40,4 +40,4 @@ Update speed of satellites are reduced on web version due to lack of multi-threa
 
 **Repo:**
 
-- [Source on GitHub](https://github.com/Louis-Douglas/SatTrack)
+- [GitHub Repository](https://github.com/Louis-Douglas/SatTrack)
