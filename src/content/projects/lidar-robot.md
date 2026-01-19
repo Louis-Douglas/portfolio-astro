@@ -34,7 +34,7 @@ description: |
   A Lidar enabled robot using the Robot Operating System (ROS) to perform automated rearrainging of furniture from an app enabled interface.
 tags:
   - Python
-  - ROS
+  - ROS2
   - Arduino
   - React Native
 ---
