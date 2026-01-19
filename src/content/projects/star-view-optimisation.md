@@ -20,4 +20,4 @@ This project focused on optimising the real-time rendering of over 250,000 stars
 
 **Links:**
 
-- [Adding to Github soon](https://github.com/Louis-Douglas/)
+- [GitHub Repository](https://github.com/Louis-Douglas/view-frustum-optimisation)
