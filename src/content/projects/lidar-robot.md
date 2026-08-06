@@ -64,7 +64,3 @@ The main part of the server code was the hub communication file, this enabled bo
 
 **Other Hardware:**  
 We used a dedicated Router that relayed university wifi to enable port forwarding and websocket connections while allowing active development to continue with internet connection.
-
-**Repo:**
-
-- [Github Link coming soon..](https://github.com/Louis-Douglas)
