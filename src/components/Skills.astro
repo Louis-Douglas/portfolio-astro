@@ -53,8 +53,12 @@ import Icon from "./Icon.astro";
     <Icon icon="search" color="var(--accent-regular)" size="2.5rem" gradient />
     <h2>Currently Seeking Opportunities</h2>
     <p>
-      I'm currently seeking a full-time software development role within the UK.
-      Reach out if you're hiring!
+      I'm currently seeking a full-time software development role within the
+      Greater Boston area. Reach out if you're hiring!<br />
+      <span class="work-auth">
+        Authorized to work in the United States (Permanent Resident - No visa
+        sponsorship required)
+      </span>
     </p>
   </div>
 </section>
@@ -97,5 +101,11 @@ import Icon from "./Icon.astro";
     .skills h2 {
       font-size: var(--text-2xl);
     }
+  }
+  .work-auth {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    font-weight: bold;
+    font-style: italic;
   }
 </style>
